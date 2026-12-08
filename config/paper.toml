@@ -1,0 +1,35 @@
+[engine]
+symbols = ["US.AAPL", "US.MSFT", "US.SPY"]
+initial_cash = 100000.0 # Replaced with the paper account's USD cash at startup.
+periods_per_year = 98280 # 252 * 390 regular-session minutes; adjust to actual sampling.
+report_capacity = 2048
+
+[strategy]
+fast = 10
+slow = 30
+target_weight = 0.20
+rebalance_every = 5
+
+[risk]
+max_position_weight = 0.25
+max_gross_weight = 0.75
+max_order_notional = 5000.0
+max_drawdown = 0.10
+min_order_notional = 25.0
+cash_buffer = 0.05
+
+[execution]
+slippage_bps = 2.0
+commission_per_share = 0.005
+minimum_commission = 1.0
+max_volume_participation = 0.05 # Local simulation only; paper fills come from Moomoo.
+order_ttl_bars = 5
+
+[moomoo]
+host = "127.0.0.1"
+port = 11111
+account_id = 0 # Replace with an explicit SIMULATE US account ID from `accounts`.
+security_firm = "NONE" # Select the SDK enum name appropriate to your brokerage region.
+queue_capacity = 4096
+idle_timeout_seconds = 120.0
+history_requests_per_second = 0.4 # Shared pacing; adapt to your actual account quotas.

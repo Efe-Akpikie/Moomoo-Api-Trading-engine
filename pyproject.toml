@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "moomoo-trading-engine"
+version = "0.1.0"
+description = "A modular, Numba-accelerated research and paper-trading engine for Moomoo"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = {file = "LICENSE"}
+authors = [{name = "Efe Akpikie"}]
+dependencies = ["numpy>=1.26,<2.3", "numba>=0.61,<0.64", "tzdata>=2024.1"]
+
+[project.optional-dependencies]
+moomoo = ["moomoo-api>=9.0,<11"]
+
+[project.scripts]
+moomoo-engine = "moomoo_engine.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Efe-Akpikie/Moomoo-Api-Trading-engine"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/moomoo_engine"]

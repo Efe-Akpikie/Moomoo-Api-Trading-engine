@@ -1,0 +1,27 @@
+[engine]
+symbols = ["US.AAPL", "US.MSFT", "US.SPY"]
+initial_cash = 100000.0
+periods_per_year = 252
+report_capacity = 2048
+seed = 42
+
+[strategy]
+fast = 20
+slow = 80
+target_weight = 0.25
+rebalance_every = 5
+
+[risk]
+max_position_weight = 0.35
+max_gross_weight = 0.95
+max_order_notional = 25000.0
+max_drawdown = 0.20
+min_order_notional = 25.0
+cash_buffer = 0.02
+
+[execution]
+slippage_bps = 2.0
+commission_per_share = 0.005
+minimum_commission = 1.0
+max_volume_participation = 0.05
+order_ttl_bars = 5
