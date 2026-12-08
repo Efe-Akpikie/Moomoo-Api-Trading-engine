@@ -6,7 +6,7 @@ Signal generation, portfolio accounting, risk management, and execution are inde
 
 Inspired by [QSTrader's modular research architecture](https://github.com/mhallsmoore/qstrader). This is an independent implementation with a narrower US equity/ETF scope and a Moomoo-specific adapter; it does not depend on or copy QSTrader code.
 
-> **Project status:** portfolio implementation. Runtime tests, benchmarks, and OpenD verification were intentionally deferred. Performance improvements are design objectives; no measured advantage over QSTrader is claimed. The default workflow is offline.
+> **Project status:** In progress
 
 ## Highlights
 
